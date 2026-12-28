@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GalNet Tablet</string>
+    <string name="waiting">Waiting for GalNet</string>
+    <string name="unreachable">Start X4 and load a save on your PC</string>
+    <string name="refused">GalNet refused this address. Enter the PC\'s IP address, not its name</string>
+    <string name="not_galnet">Something else answers at this address. Check the address and port</string>
+    <string name="retrying">%1$s · retrying</string>
+    <string name="change_address">Change address</string>
+    <string name="address_title">PC address</string>
+    <string name="address_help">Wi-Fi: the address GalNet shows below its map, such as 192.168.1.20\nUSB: localhost</string>
+    <string name="address_hint">192.168.1.20</string>
+    <string name="address_invalid">Enter an address such as 192.168.1.20 or 192.168.1.20:8474</string>
+    <string name="connect">Connect</string>
+    <string name="cancel">Cancel</string>
+    <string name="close_app">Close app</string>
+</resources>
