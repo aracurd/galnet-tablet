@@ -108,5 +108,13 @@ jobs:
           else
             flags=(--latest)
           fi
+          # GitHub's own notes only list pull requests. List the commits since the last release.
+          last=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
+          if [[ $last ]]; then
+            range="compare/$last...$GITHUB_SHA" list='.commits | reverse | .[]'
+          else
+            range="commits?sha=$GITHUB_SHA" list='.[]'
+          fi
+          changes=$(gh api "repos/$GITHUB_REPOSITORY/$range" --jq "$list | select(.parents | length < 2) | \"- \" + (.commit.message | split(\"\n\")[0])")
           gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "GalNet Tablet $VERSION" --generate-notes "${flags[@]}"
+            --title "GalNet Tablet $VERSION" --notes "## Changes"$'\n\n'"${changes:-No changes}" --generate-notes "${flags[@]}"
